@@ -713,7 +713,7 @@ static void bt_hw_and_mcu_off(void)
 	bt_disable_irq(BGF2AP_BTIF_WAKEUP_IRQ);
 #endif
 
-	if (BT_SSPM_TIMER) {
+	if (USE_CONN2AP_IRQ) {
 		bt_disable_irq(BT_CONN2AP_SW_IRQ);
 	}
 	/* BGFSYS hardware power off */
@@ -1936,7 +1936,7 @@ int32_t btmtk_set_power_on(struct hci_dev *hdev, u_int8_t for_precal)
 #endif
 
 	bt_enable_irq(BGF2AP_SW_IRQ);
-	if (BT_SSPM_TIMER)
+	if (USE_CONN2AP_IRQ)
 		bt_enable_irq(BT_CONN2AP_SW_IRQ);
 
 	/* 8. init cmd queue and workqueue */

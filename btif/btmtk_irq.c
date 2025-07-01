@@ -200,13 +200,15 @@ void bt_conn2ap_irq_handler(void)
 	if (bgfsys_check_conninfra_ready())
 		return;
 
-	value = bt_read_cr(BT_SSPM_TIMER);
+	if (BT_SSPM_TIMER) {
+		value = bt_read_cr(BT_SSPM_TIMER);
+		BTMTK_INFO("%s: [SSPM] [0x%08x] = [0x%08x]", __func__, BT_SSPM_TIMER, value);
+	}
 
 	/* release conn_infra force on */
 	bgfsys_release_conn_infra_force_on();
 
 	BTMTK_ERR("[BT_DRV assert] bgf bus hang");
-	BTMTK_INFO("%s: [SSPM] [0x%08x] = [0x%08x]", __func__, BT_SSPM_TIMER, value);
 	bt_trigger_reset("bgf bus hang");
 }
 /* btmtk_reset_init()
@@ -325,7 +327,7 @@ void btmtk_irq_deregister(void)
 	bt_free_irq(BGF2AP_BTIF_WAKEUP_IRQ);
 #endif
 
-	if (BT_SSPM_TIMER) {
+	if (USE_CONN2AP_IRQ) {
 		bt_disable_irq(BT_CONN2AP_SW_IRQ);
 		bt_free_irq(BT_CONN2AP_SW_IRQ);
 	}
@@ -359,7 +361,7 @@ int32_t btmtk_irq_register(void)
 
 	bt_disable_irq(BGF2AP_SW_IRQ);
 
-	if (BT_SSPM_TIMER) {
+	if (USE_CONN2AP_IRQ) {
 		ret = bt_request_irq(BT_CONN2AP_SW_IRQ);
 		if (ret)
 			goto bus_operate_error;

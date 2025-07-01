@@ -1967,7 +1967,7 @@ int32_t btmtk_tx_thread(void * arg)
 		}
 
 		/* handling BUS SW IRQ */
-		if (cif_dev->bt_conn2ap_ind && BT_SSPM_TIMER != 0) {
+		if (cif_dev->bt_conn2ap_ind && USE_CONN2AP_IRQ != 0) {
 			bt_conn2ap_irq_handler();
 			continue;
 		}

@@ -192,6 +192,7 @@
 
 #define MET_EMI_ADDR	(0x2BC00)
 #define BT_SSPM_TIMER	(0x1c011008)
+#define USE_CONN2AP_IRQ 1
 
 /*********************************************************************
 *
