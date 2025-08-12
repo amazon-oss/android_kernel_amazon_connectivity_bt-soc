@@ -178,6 +178,7 @@ int bt_dbg_read_chipid(int par1, int par2, int par3)
 /* Read BGF SYS address (controller view) by 0x18001104 & 0x18900000 */
 int bt_dbg_reg_read(int par1, int par2, int par3)
 {
+#if 0
 	uint32_t *dynamic_remap_addr = NULL;
 	uint32_t *dynamic_remap_value = NULL;
 
@@ -201,6 +202,7 @@ int bt_dbg_reg_read(int par1, int par2, int par3)
 		return -1;
 	}
 	iounmap(dynamic_remap_value);
+#endif
 	return 0;
 }
 
