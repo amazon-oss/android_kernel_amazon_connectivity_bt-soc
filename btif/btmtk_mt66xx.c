@@ -783,8 +783,11 @@ static int32_t _send_wmt_power_cmd(struct hci_dev *hdev, u_int8_t is_on)
 
 	ret = btmtk_main_send_cmd(bdev, buffer, pkt_len, NULL, 0, 0, 0, BTMTK_TX_WAIT_VND_EVT);
 	if (ret <= 0 && is_on) {
-		BTMTK_ERR("[BT_DRV assert] unable to get wmt event in time!! going to reset");
-		bt_trigger_reset("BT Power on/off command timeout");
+		BTMTK_ERR("[BT_DRV assert] unable to get wmt event in time!!");
+		if (cif_dev->rst_level == RESET_LEVEL_NONE) {
+			BTMTK_ERR("[BT_DRV assert] going to reset");
+			bt_trigger_reset("BT Power on/off command timeout");
+		}
 	}
 
 	ret = (p_inter_cmd->result == WMT_EVT_SUCCESS) ? 0 : -EIO;
