@@ -23,6 +23,7 @@ ddk_headers(
 platforms = [
     "6895",
     "6858",
+    "6878",
 ]
 
 define_mgk_ddk_ko(
