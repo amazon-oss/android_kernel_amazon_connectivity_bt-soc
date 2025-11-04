@@ -24,6 +24,7 @@ platforms = [
     "6895",
     "6858",
     "6878",
+    "6881",
 ]
 
 define_mgk_ddk_ko(
@@ -98,18 +99,18 @@ define_mgk_ddk_ko(
         "SUPPORT_BIN2IMG=1",
         "CFG_BT_ATF_SUPPORT=0",
         "DTS_REORDERED=1",
-    ] if p in ["6878","6899","6858"] else []) + ([
+    ] if p in ["6878","6899","6858","6881"] else []) + ([
         "SUPPORT_BEIF=0",
         "SUPPORT_BIN2IMG=0",
         "CFG_BT_ATF_SUPPORT=0",
         "DTS_REORDERED=0",
-    ] if p not in ["6878","6886","6897","6983","6899","6858"] else []) + ([
+    ] if p not in ["6878","6886","6897","6983","6899","6858","6881"] else []) + ([
         "BT_COREDUMP_CHECK=1",
-    ] if p in ["6878","6899","6858"] else [
+    ] if p in ["6878","6899","6858","6881"] else [
         "BT_COREDUMP_CHECK=0",
     ]) + ([
         "BT_ANTENNA_CFG=1",
-    ] if p in ["6879","6886","6895","6899","6983","6858"] else [
+    ] if p in ["6879","6886","6895","6899","6983","6858","6881"] else [
         "BT_ANTENNA_CFG=0",
     ]),
 ) for p in platforms]

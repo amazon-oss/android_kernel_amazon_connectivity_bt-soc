@@ -40,6 +40,8 @@
 	#include "platform_6899.h"
 #elif (CONNAC20_CHIPID == 6858)
 	#include "platform_6858.h"
+#elif (CONNAC20_CHIPID == 6881)
+	#include "platform_6881.h"
 #endif
 #endif
 
