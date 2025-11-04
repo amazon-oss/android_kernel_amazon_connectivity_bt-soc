@@ -603,6 +603,7 @@ int bt_chip_reset_flow(enum bt_reset_level rst_level,
 	int32_t ret = 0;
 	struct btmtk_dev *bdev = hci_get_drvdata(g_sbdev->hdev);
 	struct btmtk_btif_dev *cif_dev = (struct btmtk_btif_dev *)g_sbdev->cif_dev;
+	uint32_t pad_eint_val = 0;
 
 	if (g_bt_trace_pt)
 		bt_dbg_tp_evt(TP_ACT_RST, TP_PAR_RST_START, 0, NULL);
@@ -632,6 +633,8 @@ int bt_chip_reset_flow(enum bt_reset_level rst_level,
 		 *    trigger coredump only if the first time reset
 		 *    (compare with the case of subsys reset fail)
 		 */
+		pad_eint_val = REG_READL(BGF_PAD_EINT);
+		BTMTK_INFO("before CLR, pad_eint_val= 0x%x", pad_eint_val);
 		CLR_BIT(BGF_PAD_EINT, BIT(9));
 		bt_enable_irq(BGF2AP_SW_IRQ);
 
@@ -645,6 +648,8 @@ int bt_chip_reset_flow(enum bt_reset_level rst_level,
 
 		/* 3. Reset PAD_INT CR */
 		SET_BIT(BGF_PAD_EINT, BIT(9));
+		pad_eint_val = REG_READL(BGF_PAD_EINT);
+		BTMTK_INFO("after SET, pad_eint_val= 0x%x", pad_eint_val);
 #if SUPPORT_COREDUMP
 		/* 4. Do coredump, only do this while BT is on */
 		down(&cif_dev->halt_sem);
