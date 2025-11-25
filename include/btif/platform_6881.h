@@ -228,7 +228,7 @@ static inline void beif_notify_fw(void)
  */
 static inline void bgfsys_ccif_on(void)
 {
-
+#if 0
 	uint8_t *ccif_base = ioremap(0x10001BF0, 0x10);
 
 	if (ccif_base == NULL) {
@@ -239,6 +239,7 @@ static inline void bgfsys_ccif_on(void)
 	/* CONSYS_BGF_PWR_ON, 0x10001BF0[31:24] = 8'b1 */
 	REG_WRITEL(ccif_base, BITS(24, 31));
 	iounmap(ccif_base);
+#endif
 }
 
 /* bgfsys_ccif_off
@@ -257,6 +258,7 @@ static inline void bgfsys_ccif_on(void)
  */
 static inline void bgfsys_ccif_off(void)
 {
+#if 0
 	uint8_t *ccif_base = NULL, *bgf2md_base = NULL;
 
 	ccif_base = ioremap(0x10001BF0, 0x10);
@@ -278,6 +280,7 @@ static inline void bgfsys_ccif_off(void)
 	/* set PCCIF5 RX ACK, 0x1025C014[0:7] = 8'b1 */
 	REG_WRITEL(bgf2md_base + 0x14, 0xFF);
 	iounmap(bgf2md_base);
+#endif
 }
 
 /* bgfsys_check_conninfra_ready
@@ -1263,9 +1266,6 @@ static inline int32_t bgfsys_power_off(void)
 		ret = -1;
 	}
 
-	for (addr = 0x18071200; addr <= 0x18071260; addr += 4)
-		bt_write_cr(addr, 0x1, TRUE);
-
 	/* release BTSYS semaphore (total 25 with 1 CR) */
 	CLR_BIT(CONN_INFRA_RGU_ON_SEMA_M1_SW_RST_B, SEMA_M1_SW_RST_B);
 	SET_BIT(CONN_INFRA_RGU_ON_SEMA_M1_SW_RST_B, SEMA_M1_SW_RST_B);
@@ -1277,7 +1277,6 @@ static inline int32_t bgfsys_power_off(void)
 		SET_BIT(remap_addr, BT_EMI_CTRL_BIT);
 		CLR_BIT(remap_addr, BT_EMI_CTRL_BIT);
 
-		SET_BIT(remap_addr, CONN_INFRA_CFG_EMI_CTL_BT_SW_CONN_SRCCLKENA_BT);
 		CLR_BIT(remap_addr, CONN_INFRA_CFG_EMI_CTL_BT_SW_CONN_SRCCLKENA_BT);
 		CLR_BIT(remap_addr, CONN_INFRA_CFG_EMI_CTL_BT_SW_CONN_AP_BUS_REQ_BT);
 		CLR_BIT(remap_addr, CONN_INFRA_CFG_EMI_CTL_BT_SW_CONN_APSRC_REQ_BT);
