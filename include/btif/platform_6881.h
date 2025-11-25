@@ -228,7 +228,6 @@ static inline void beif_notify_fw(void)
  */
 static inline void bgfsys_ccif_on(void)
 {
-#if 0
 	uint8_t *ccif_base = ioremap(0x10001BF0, 0x10);
 
 	if (ccif_base == NULL) {
@@ -239,7 +238,6 @@ static inline void bgfsys_ccif_on(void)
 	/* CONSYS_BGF_PWR_ON, 0x10001BF0[31:24] = 8'b1 */
 	REG_WRITEL(ccif_base, BITS(24, 31));
 	iounmap(ccif_base);
-#endif
 }
 
 /* bgfsys_ccif_off
@@ -258,7 +256,6 @@ static inline void bgfsys_ccif_on(void)
  */
 static inline void bgfsys_ccif_off(void)
 {
-#if 0
 	uint8_t *ccif_base = NULL, *bgf2md_base = NULL;
 
 	ccif_base = ioremap(0x10001BF0, 0x10);
@@ -271,16 +268,15 @@ static inline void bgfsys_ccif_off(void)
 	REG_WRITEL(ccif_base, BITS(24, 31));
 	iounmap(ccif_base);
 
-	bgf2md_base = ioremap(0x1025C000, 0x100);
+	bgf2md_base = ioremap(0x10256000, 0x100);
 	if (bgf2md_base == NULL) {
 		BTMTK_ERR("%s: remapping bgf2md_base fail", __func__);
 		return;
 	}
 
-	/* set PCCIF5 RX ACK, 0x1025C014[0:7] = 8'b1 */
+	/* set PCCIF5 RX ACK, 0x10256014[0:7] = 8'b1 */
 	REG_WRITEL(bgf2md_base + 0x14, 0xFF);
 	iounmap(bgf2md_base);
-#endif
 }
 
 /* bgfsys_check_conninfra_ready
